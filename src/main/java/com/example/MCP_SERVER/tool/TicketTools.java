@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Component
@@ -35,5 +36,10 @@ public class TicketTools {
     @Tool(name = "editTicketStatus", description = "Change the status of the ticket from open to close or close to open")
     public Optional<Ticket> editTicketStatus(@ToolParam Long id){
         return ticketService.editTicketStatus(id);
+    }
+
+    @Tool(name = "getCountOfOpenAndClosedTicket", description = "Count the number of OPEN and CLOSED ticket")
+    public Map<String, Integer> getCountOfOpenAndClosedTicket(){
+        return ticketService.getCountOfOpenAndClosedTicket();
     }
 }
