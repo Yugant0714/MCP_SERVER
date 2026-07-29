@@ -6,10 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 //@RequiredArgsConstructor
@@ -58,6 +55,21 @@ public class TicketService {
         map.put("openCount", openCount);
         map.put("closedCount", closedCount);
         return map;
+    }
+
+    public List<String> numberOfTicketsAndDescription(String username) {
+        List<Ticket> tickets = ticketRepository.findByUsername(username);
+        List<String> list = new ArrayList<>();
+        int count = 0;
+        for(Ticket ticket : tickets) {
+            list.add(ticket.getIssue());
+            count++;
+        }
+        list.add(String.valueOf((count)));
+        List<String> reversedList = new ArrayList<>(list);
+        Collections.reverse(reversedList);
+        return reversedList;
+//        return list.reversed();
     }
 }
 

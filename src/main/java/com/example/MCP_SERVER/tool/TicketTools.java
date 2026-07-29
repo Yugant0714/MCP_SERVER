@@ -42,4 +42,9 @@ public class TicketTools {
     public Map<String, Integer> getCountOfOpenAndClosedTicket(){
         return ticketService.getCountOfOpenAndClosedTicket();
     }
+
+    @Tool(name = "numberOfTicketsAndDescription", description = "Count the number of Tickets and its description for a user")
+    public List<String> numberOfTicketsAndDescription(@ToolParam String username){
+        return ticketService.numberOfTicketsAndDescription(username);
+    }
 }
